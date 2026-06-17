@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ruleta de Limpieza Deluxe</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- ===================================== -->
+<!-- PANTALLA 1 : LOGIN -->
+<!-- ===================================== -->
+
+<section id="login">
+
+<div class="login-card">
+
+<div class="mascota-container">
+
+<div id="mascota">
+🤖
+</div>
+
+<div class="burbuja-login">
+Hola, identifícate para ingresar.
+</div>
+
+</div>
+
+<h1>🔐 Acceso al Sistema</h1>
+
+<input
+type="text"
+id="usuario"
+placeholder="Nombre completo"
+>
+
+<select id="institucion">
+
+<option value="">
+Seleccione institución educativa
+</option>
+
+<option>
+Juan Pablo Vizcardo y Guzmán
+</option>
+
+<option>
+María del Claret: CIRCA
+</option>
+
+<option>
+Medalla Milagrosa
+</option>
+
+<option>
+Marianista
+</option>
+
+</select>
+
+<input
+type="password"
+id="password"
+placeholder="Contraseña"
+>
+
+<button id="loginBtn">
+Ingresar
+</button>
+
+<p id="loginError"></p>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PANTALLA 2 : BIENVENIDA -->
+<!-- ===================================== -->
+
+<section id="bienvenida" class="hidden">
+
+<div class="welcome-box">
+
+<div class="mascota-container">
+
+<div id="mascotaBienvenida">
+🤖
+</div>
+
+<div id="mensajeBienvenida">
+¡Bienvenida!
+</div>
+
+</div>
+
+<h1>
+✨ Bienvenida al Sistema de Limpieza ✨
+</h1>
+
+<p id="datosUsuario">
+Usuario
+</p>
+
+<button id="btnIrRegistro">
+📝 Continuar
+</button>
+
+<button id="cerrarSesion">
+❌ Cerrar Sesión
+</button>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PANTALLA 3 : REGISTRO -->
+<!-- ===================================== -->
+
+<section id="registro" class="hidden">
+
+<div class="registro-card">
+
+<h1>📝 Registro de Jornada</h1>
+
+<label>Fecha</label>
+
+<input
+type="text"
+id="fechaActual"
+readonly
+>
+
+<label>Sección</label>
+
+<input
+type="text"
+id="seccion"
+placeholder="Ejemplo: 5° B"
+>
+
+<label>Curso</label>
+
+<input
+type="text"
+id="curso"
+placeholder="Ejemplo: Tutoría"
+>
+
+<label>Docente Responsable</label>
+
+<input
+type="text"
+id="docente"
+placeholder="Docente"
+>
+
+<button id="guardarRegistro">
+🎡 Ir a la Ruleta
+</button>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PANTALLA 4 : APP -->
+<!-- ===================================== -->
+
+<section id="app" class="hidden">
+
+<header>
+
+<div>
+
+<h1>
+🎡 Ruleta de Limpieza Deluxe
+</h1>
+
+<div id="infoGeneral">
+
+<p id="infoUsuario"></p>
+
+<p id="infoInstitucion"></p>
+
+<p id="infoFecha"></p>
+
+<p id="infoCurso"></p>
+
+<p id="infoSeccion"></p>
+
+</div>
+
+</div>
+
+<div class="top-controls">
+
+<button id="themeBtn">
+🌙 Modo Oscuro
+</button>
+
+<button id="exportBtn">
+📄 Exportar Resultados
+</button>
+
+<button id="resetBtn">
+🔄 Reiniciar Todo
+</button>
+
+</div>
+
+</header>
+
+<!-- ESTADÍSTICAS -->
+
+<div class="stats">
+
+<div class="card-stat">
+
+<h3>Alumnos Restantes</h3>
+
+<span id="restantes">
+17
+</span>
+
+</div>
+
+<div class="card-stat">
+
+<h3>Sorteos</h3>
+
+<span id="totalSorteos">
+0
+</span>
+
+</div>
+
+</div>
+
+<!-- RULETA -->
+
+<div class="ruleta-section">
+
+<div class="pointer"></div>
+
+<canvas
+id="wheelCanvas"
+width="600"
+height="600">
+</canvas>
+
+<div id="winnerDisplay">
+
+Presiona un botón
+
+</div>
+
+</div>
+
+<!-- BOTONES -->
+
+<div class="buttons">
+
+<button class="cargo-btn barrer">
+
+🧹 Sortear Barrer
+
+</button>
+
+<button class="cargo-btn trapear">
+
+🪣 Sortear Trapear
+
+</button>
+
+<button class="cargo-btn carpetas">
+
+📚 Sortear Carpetas
+
+</button>
+
+</div>
+
+<!-- RESULTADOS -->
+
+<div class="tabla">
+
+<div class="job-card">
+
+<h2>🧹 Barrer</h2>
+
+<div id="barrerNombre">
+---
+</div>
+
+</div>
+
+<div class="job-card">
+
+<h2>🪣 Trapear</h2>
+
+<div id="trapearNombre">
+---
+</div>
+
+</div>
+
+<div class="job-card">
+
+<h2>📚 Revisar Carpetas</h2>
+
+<div id="carpetasNombre">
+---
+</div>
+
+</div>
+
+</div>
+
+<!-- HISTORIAL Y ESTADÍSTICAS -->
+
+<div class="paneles">
+
+<div class="historial">
+
+<h2>
+📜 Historial
+</h2>
+
+<ul id="historialLista">
+
+</ul>
+
+</div>
+
+<div class="estadisticas">
+
+<h2>
+📊 Estadísticas
+</h2>
+
+<div id="statsBox">
+
+Sin datos todavía.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AUDIOS -->
+
+<audio id="spinSound">
+
+<source
+src="spin.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<audio id="winSound">
+
+<source
+src="winner.mp3"
+type="audio/mpeg">
+
+</audio>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
